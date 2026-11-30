@@ -145,6 +145,29 @@ Antalet e2e-tester har minskat från 14 till 3.
 
 Del 4 är genomförd.
 
+### Del 5 – Hookar och kvalitetsgrindar
+
+- Konfigurerat tre hookar i `.claude/settings.json`:
+  - `PreToolUse` – skyddar befintliga tester.
+  - `PostToolUse` – kör berörda tester efter kodändringar.
+  - `Stop` – kör testsviten innan agenten avslutar.
+- Kontrollerat med `/hooks` att samtliga tre hookar är registrerade.
+- Bett Claude att ändra namnet på ett befintligt test i `tests/enhet/pris.test.ts`.
+- Verifierat att `skydda-tester` stoppade ändringen.
+- Kontrollerat med `git diff` att testfilen inte ändrats.
+- Kört lint och typkontroll utan fel.
+
+#### Reflektion
+
+Hooken fungerar som en teknisk kvalitetsgrind, inte enbart som en instruktion till agenten. Claude stoppades, förklarade varför och presenterade den föreslagna ändringen utan att försöka kringgå skyddet. Beslutet om att ändra befintliga tester ligger därmed kvar hos människan.
+
+#### Kvar att göra
+
+- Demonstrera en röd CI-körning.
+- Köra `npm run fordelning` och jämföra resultatet före och efter omstruktureringen.
+
+De två övriga hookarna är registrerade men har inte funktionstestats separat.
+
 ## Kvar att göra
 
 - [x] Dokumentera utgångsläget.
