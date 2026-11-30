@@ -167,63 +167,63 @@ Testfalls-ID anges enligt formatet TF-[US]:[risknummer].[testfallsnummer].
 | Id  | Risk | Nivå | Indata | Förväntat resultat |
 | --- | ---- | ---- | ------ | ------------------ |
 
-| TF-1:1.2 | R1:1 | | Beställ en kasse söndag 2026-11-29 kl. 23.59.30 svensk tid till vecka 49. | 201. Beställningen skapas med status BETALD. |
+| TF-1:1.2 | R1:1 | integration | Beställ en kasse söndag 2026-11-29 kl. 23.59.30 svensk tid till vecka 49. | 201. Beställningen skapas med status BETALD. |
 
-| TF-1:1.3 | R1:1 | | Beställ en kasse måndag 2026-11-30 kl. 00.00 svensk tid till vecka 49. | 409 BRYTTID_PASSERAD. Ingen beställning skapas och ingen debitering sker. |
+| TF-1:1.3 | R1:1 | integration | Beställ en kasse måndag 2026-11-30 kl. 00.00 svensk tid till vecka 49. | 409 BRYTTID_PASSERAD. Ingen beställning skapas och ingen debitering sker. |
 
-| TF-1:1.5 | R1:1 | | Beställ en kasse måndag 2026-06-29 kl. 01.30 svensk sommartid till vecka 27. | 409 BRYTTID_PASSERAD. Ingen beställning skapas och ingen debitering sker. |
+| TF-1:1.5 | R1:1 | integration | Beställ en kasse måndag 2026-06-29 kl. 01.30 svensk sommartid till vecka 27. | 409 BRYTTID_PASSERAD. Ingen beställning skapas och ingen debitering sker. |
 
-| TF-1:2.1 | R1:2 | | Beställ till vecka 2026-W53 söndag 2026-12-27 kl. 23.00 svensk tid. | 201. Leveransdagen är tisdag 29 december 2026. |
+| TF-1:2.1 | R1:2 | integration | Beställ till vecka 2026-W53 söndag 2026-12-27 kl. 23.00 svensk tid. | 201. Leveransdagen är tisdag 29 december 2026. |
 
-| TF-1:2.3 | R1:2 | | Beställ till vecka 2027-W53. | 400 OGILTIG_VECKA. |
+| TF-1:2.3 | R1:2 | integration | Beställ till vecka 2027-W53. | 400 OGILTIG_VECKA. |
 
-| TF-1:2.4 | R1:2 | | Beställ till vecka 2026-W00. | 400 OGILTIG_VECKA. |
+| TF-1:2.4 | R1:2 | integration | Beställ till vecka 2026-W00. | 400 OGILTIG_VECKA. |
 
-| TF-1:2.5 | R1:2 | | Beställ till vecka 2026-W54. | 400 OGILTIG_VECKA. |
+| TF-1:2.5 | R1:2 | integration | Beställ till vecka 2026-W54. | 400 OGILTIG_VECKA. |
 
-| TF-1:3.1 | R1:3 | | Betaltjänsten svarar med fel. | 502 BETALTJANST_SVARAR_INTE. Ingen beställning skapas, plocklistan är oförändrad och inget meddelande skickas. |
+| TF-1:3.1 | R1:3 | integration | Betaltjänsten svarar med fel. | 502 BETALTJANST_SVARAR_INTE. Ingen beställning skapas, plocklistan är oförändrad och inget meddelande skickas. |
 
-| TF-1:3.2 | R1:3 | | Betaltjänsten svarar aldrig. | 502 BETALTJANST_SVARAR_INTE. Ingen beställning skapas. OSÄKER: efter hur lång väntetid ska felet returneras? |
+| TF-1:3.2 | R1:3 | integration | Betaltjänsten svarar aldrig. | 502 BETALTJANST_SVARAR_INTE. Ingen beställning skapas. OSÄKER: efter hur lång väntetid ska felet returneras? |
 
-| TF-1:9.1 | R1:9 | | Beställ med en annan kunds kundnummer utan inloggning. | Beställningen avvisas. Ingen beställning skapas och ingen debitering sker. OSÄKER: vilken felkod ska returneras? |
+| TF-1:9.1 | R1:9 | integration | Beställ med en annan kunds kundnummer utan inloggning. | Beställningen avvisas. Ingen beställning skapas och ingen debitering sker. OSÄKER: vilken felkod ska returneras? |
 
-| TF-1:9.2 | R1:9 | | Inloggad kund beställer med en annan kunds kundnummer. | Beställningen avvisas. Ingen beställning skapas och ingen debitering sker. OSÄKER: vilken felkod ska returneras? |
+| TF-1:9.2 | R1:9 | integration | Inloggad kund beställer med en annan kunds kundnummer. | Beställningen avvisas. Ingen beställning skapas och ingen debitering sker. OSÄKER: vilken felkod ska returneras? |
 
-| TF-1:14.1 | R1:14 | | Registrerad kund beställer en Vegokasse till en giltig leveransvecka före bryttiden. Den riktiga beställningslogiken körs. | 201. Beställningen skapas med status BETALD, betaltjänsten anropas en gång och kunden får ett meddelande om leveransdagen. |
+| TF-1:14.1 | R1:14 | integration | Registrerad kund beställer en Vegokasse till en giltig leveransvecka före bryttiden. Den riktiga beställningslogiken körs. | 201. Beställningen skapas med status BETALD, betaltjänsten anropas en gång och kunden får ett meddelande om leveransdagen. |
 
-| TF-2:1.1 | R2:1 | | Beställ två Snabbkassar utan rabattkod. | Delsumma 800 kr, frakt 0 kr, att betala 800 kr. |
+| TF-2:1.1 | R2:1 | enhet | Beställ två Snabbkassar utan rabattkod. | Delsumma 800 kr, frakt 0 kr, att betala 800 kr. |
 
-| TF-2:1.2 | R2:1 | | Summa efter rabatt: 799,99 kr, 800 kr respektive 800,01 kr. | Frakt: 59 kr, 0 kr respektive 0 kr. |
+| TF-2:1.2 | R2:1 | enhet | Summa efter rabatt: 799,99 kr, 800 kr respektive 800,01 kr. | Frakt: 59 kr, 0 kr respektive 0 kr. |
 
-| TF-2:2.1 | R2:2 | | Beställ en Snabbkasse utan rabattkod. Totalt inklusive frakt 459 kr. | Moms 49,18 kr. |
+| TF-2:2.1 | R2:2 | enhet | Beställ en Snabbkasse utan rabattkod. Totalt inklusive frakt 459 kr. | Moms 49,18 kr. |
 
-| TF-2:2.2 | R2:2 | | Beställ två Snabbkassar utan rabattkod. Totalt 800 kr, fri frakt. | Moms 85,71 kr. |
+| TF-2:2.2 | R2:2 | enhet | Beställ två Snabbkassar utan rabattkod. Totalt 800 kr, fri frakt. | Moms 85,71 kr. |
 
-| TF-2:2.3 | R2:2 | | Beställ två Snabbkassar med 10 % rabatt. Totalt efter rabatt och inklusive frakt 779 kr. | Moms 83,46 kr. |
+| TF-2:2.3 | R2:2 | enhet | Beställ två Snabbkassar med 10 % rabatt. Totalt efter rabatt och inklusive frakt 779 kr. | Moms 83,46 kr. |
 
-| TF-2:9.1 | R2:9 | | Beställ en Snabbkasse utan rabattkod och skicka med de extra fälten attBetalaOre: 1, rabattOre: 40000 och rabattProcent: 100. | De manipulerade fälten ignoreras. Delsumma 400 kr, rabatt 0 kr, frakt 59 kr. Kunden debiteras 459 kr. |
+| TF-2:9.1 | R2:9 | integration | Beställ en Snabbkasse utan rabattkod och skicka med de extra fälten attBetalaOre: 1, rabattOre: 40000 och rabattProcent: 100. | De manipulerade fälten ignoreras. Delsumma 400 kr, rabatt 0 kr, frakt 59 kr. Kunden debiteras 459 kr. |
 
-| TF-2:13.1 | R2:13 | | Beställ två Snabbkassar utan rabatt respektive två Vegokassar med 20 % rabatt. Betaltjänsten registrerar anropen. | Debiterat belopp är 800 kr respektive 878,40 kr och överensstämmer med beloppet att betala på respektive kvitto. |
+| TF-2:13.1 | R2:13 | itegration | Beställ två Snabbkassar utan rabatt respektive två Vegokassar med 20 % rabatt. Betaltjänsten registrerar anropen. | Debiterat belopp är 800 kr respektive 878,40 kr och överensstämmer med beloppet att betala på respektive kvitto. |
 
-| TF-3:6.1 | R3:6 | | Registrera en kund med giltigt namn och e-postadress samt postnummer 10000 respektive 19999. | 201. Kunden skapas och får ett kundnummer i båda fallen. |
+| TF-3:6.1 | R3:6 | integration | Registrera en kund med giltigt namn och e-postadress samt postnummer 10000 respektive 19999. | 201. Kunden skapas och får ett kundnummer i båda fallen. |
 
-| TF-3:6.2 | R3:6 | | Registrera en kund med giltigt namn och e-postadress samt postnummer 09999 respektive 20000. | 400 UTANFOR_LEVERANSOMRADE. Ingen kund skapas i något av fallen. |
+| TF-3:6.2 | R3:6 | integration | Registrera en kund med giltigt namn och e-postadress samt postnummer 09999 respektive 20000. | 400 UTANFOR_LEVERANSOMRADE. Ingen kund skapas i något av fallen. |
 
-| TF-3:8.1 | R3:8 | | Registrera en kund med namn, e-postadress, postnummer och allergiuppgifter. Spara kundnumret, starta om servern och hämta kunden med samma kundnummer. | 200. Kunden finns kvar med samma kundnummer och oförändrade registrerade uppgifter. OSÄKER: ska kundregistret bevaras vid omstart? |
+| TF-3:8.1 | R3:8 | integration | Registrera en kund med namn, e-postadress, postnummer och allergiuppgifter. Spara kundnumret, starta om servern och hämta kunden med samma kundnummer. | 200. Kunden finns kvar med samma kundnummer och oförändrade registrerade uppgifter. OSÄKER: ska kundregistret bevaras vid omstart? |
 
-| TF-3:9.1 | R3:9 | | Registrera en kund med allergiuppgifter. Anropa GET /kunder/{id} utan inloggning. | Inga kunduppgifter lämnas ut. OSÄKER: vilken felkod ska returneras? |
+| TF-3:9.1 | R3:9 | integration | Registrera en kund med allergiuppgifter. Anropa GET /kunder/{id} utan inloggning. | Inga kunduppgifter lämnas ut. OSÄKER: vilken felkod ska returneras? |
 
-| TF-3:9.2 | R3:9 | | Inloggad kund försöker hämta en annan kunds uppgifter via GET /kunder/{id}. | Åtkomst nekas och inga kunduppgifter lämnas ut. OSÄKER: vilken felkod ska returneras? |
+| TF-3:9.2 | R3:9 | integration | Inloggad kund försöker hämta en annan kunds uppgifter via GET /kunder/{id}. | Åtkomst nekas och inga kunduppgifter lämnas ut. OSÄKER: vilken felkod ska returneras? |
 
-| TF-3:9.3 | R3:9 | | Registrera en kund med syntetiska allergiuppgifter och kontrollera systemets loggar. | Inga allergiuppgifter förekommer i loggarna. |
+| TF-3:9.3 | R3:9 | integration | Registrera en kund med syntetiska allergiuppgifter och kontrollera systemets loggar. | Inga allergiuppgifter förekommer i loggarna. |
 
-| TF-3:10.1 | R3:10 | | Försök utan inloggning registrera en redan registrerad respektive en oregistrerad e-postadress med i övrigt giltiga uppgifter. Jämför svaren. | OSÄKER: enligt säkerhetsbehovet ska svaren inte avslöja om e-postadressen redan finns i kundregistret. Detta står i konflikt med US-3:4, som kräver EPOST_FINNS. |
+| TF-3:10.1 | R3:10 | integration | Försök utan inloggning registrera en redan registrerad respektive en oregistrerad e-postadress med i övrigt giltiga uppgifter. Jämför svaren. | OSÄKER: enligt säkerhetsbehovet ska svaren inte avslöja om e-postadressen redan finns i kundregistret. Detta står i konflikt med US-3:4, som kräver EPOST_FINNS. |
 
 | TF-4:1.1 | R4:1 | | Avboka en betald beställning till vecka 49 söndag 2026-11-29 kl. 23.59.30 svensk tid. | Avbokningen godtas. Status AVBOKAD. En återbetalning genomförs. |
 
-| TF-4:1.2 | R4:1 | | Avboka en betald beställning till vecka 49 måndag 2026-11-30 kl. 00.00 svensk tid. | 409 BRYTTID_PASSERAD. Status förblir BETALD. Ingen återbetalning och inget avbokningsmeddelande. |
+| TF-4:1.2 | R4:1 | integration | Avboka en betald beställning till vecka 49 måndag 2026-11-30 kl. 00.00 svensk tid. | 409 BRYTTID_PASSERAD. Status förblir BETALD. Ingen återbetalning och inget avbokningsmeddelande. |
 
-| TF-4:1.3 | R4:1 | | Avboka en betald beställning till vecka 49 måndag 2026-11-30 kl. 00.59.59 svensk vintertid. | 409 BRYTTID_PASSERAD. Status förblir BETALD. Ingen återbetalning och inget avbokningsmeddelande. |
+| TF-4:1.3 | R4:1 | integration | Avboka en betald beställning till vecka 49 måndag 2026-11-30 kl. 00.59.59 svensk vintertid. | 409 BRYTTID_PASSERAD. Status förblir BETALD. Ingen återbetalning och inget avbokningsmeddelande. |
 
 | TF-4:3.1 | R4:3 | | Avboka en betald beställning före bryttiden. Simulera att aviseringstjänsten kastar ett fel. Gör därefter ett nytt giltigt anrop till servern. | Status AVBOKAD. Återbetalningen genomförs exakt en gång. Servern svarar på efterföljande anrop. |
 
@@ -232,6 +232,87 @@ Testfalls-ID anges enligt formatet TF-[US]:[risknummer].[testfallsnummer].
 | TF-4:5.2 | R4:5 | | Avboka en betald beställning till 2026-W53 söndag 2026-12-27 kl. 23.58 respektive måndag 2026-12-28 kl. 00.00 svensk vintertid. | Före bryttiden: status AVBOKAD och återbetalning genomförs. Efter bryttiden: 409 BRYTTID_PASSERAD, status BETALD och ingen återbetalning. |
 
 | TF-4:7.1 | R4:7 | | Skapa två betalda beställningar till 2026-W49. Avboka den ena före bryttiden och hämta plocklistan för leveransveckan. | Plocklistan innehåller endast den beställning som fortfarande har status BETALD. Den avbokade beställningen finns inte med. |
+
+## Motivering av valda testnivåer
+
+Jag har bedömt samtliga 33 testfall utifrån principen att välja den lägsta testnivå där felet kan upptäckas och det förväntade resultatet verifieras.
+
+Enhetstest har valts där en beräkning eller regel kan kontrolleras direkt i en funktion. Integrationstest har valts där det förväntade resultatet kräver kontroll av API-svar, förändringar i systemets tillstånd eller samverkan mellan flera delar av systemet.
+
+### US-1 – Beställning
+
+| Testfall  | Nivå        | Skäl                                                                                                                    |
+| --------- | ----------- | ----------------------------------------------------------------------------------------------------------------------- |
+| TF-1:1.2  | Integration | Kontrollerar att API:et godtar beställningen före bryttiden.                                                            |
+| TF-1:1.3  | Integration | Kontrollerar att beställningen avvisas vid passerad bryttid och att ingen debitering sker.                              |
+| TF-1:1.5  | Integration | Kontrollerar att beställningen avvisas korrekt efter bryttiden vid svensk sommartid.                                    |
+| TF-1:2.1  | Integration | Kontrollerar att API:et godtar en giltig vecka 53 och returnerar rätt leveransdatum.                                    |
+| TF-1:2.3  | Integration | Kontrollerar att API:et avvisar vecka 53 under ett år som saknar vecka 53.                                              |
+| TF-1:2.4  | Integration | Kontrollerar att API:et avvisar veckonummer under giltigt intervall.                                                    |
+| TF-1:2.5  | Integration | Kontrollerar att API:et avvisar veckonummer över giltigt intervall.                                                     |
+| TF-1:3.1  | Integration | Kontrollerar att beställningshantering, plocklista och avisering hanteras korrekt när betaltjänsten returnerar ett fel. |
+| TF-1:3.2  | Integration | Kontrollerar att uteblivet svar från betaltjänsten hanteras korrekt och att ingen beställning skapas.                   |
+| TF-1:9.1  | Integration | Kontrollerar att obehöriga beställningar avvisas utan att beställning eller debitering genomförs.                       |
+| TF-1:9.2  | Integration | Kontrollerar att en inloggad kund inte kan beställa med en annan kunds kundnummer.                                      |
+| TF-1:14.1 | Integration | Kontrollerar att beställningslogik, betalning och avisering samverkar korrekt vid en giltig beställning.                |
+
+### US-2 – Prisberäkning
+
+| Testfall  | Nivå        | Skäl                                                                                                   |
+| --------- | ----------- | ------------------------------------------------------------------------------------------------------ |
+| TF-2:1.1  | Enhet       | Kontrollerar pris- och fraktberäkningen direkt utan att en beställning behöver skapas.                 |
+| TF-2:1.2  | Enhet       | Kontrollerar fraktberäkningen precis under, på och över gränsvärdet för fri frakt.                     |
+| TF-2:2.1  | Enhet       | Kontrollerar momsberäkningen när frakt ingår.                                                          |
+| TF-2:2.2  | Enhet       | Kontrollerar momsberäkningen vid fri frakt.                                                            |
+| TF-2:2.3  | Enhet       | Kontrollerar momsberäkningen när rabatt har dragits av och frakt lagts till.                           |
+| TF-2:9.1  | Integration | Kontrollerar att API:et ignorerar manipulerade prisuppgifter och att servern själv beräknar rätt pris. |
+| TF-2:13.1 | Integration | Kontrollerar att beloppet som skickas till betaltjänsten överensstämmer med beloppet på kvittot.       |
+
+### US-3 – Kundregistrering och kunduppgifter
+
+| Testfall  | Nivå        | Skäl                                                                                                                    |
+| --------- | ----------- | ----------------------------------------------------------------------------------------------------------------------- |
+| TF-3:6.1  | Integration | Kontrollerar att API:et godtar giltiga postnummer och skapar kunden.                                                    |
+| TF-3:6.2  | Integration | Kontrollerar att API:et avvisar postnummer utanför leveransområdet och att ingen kund skapas.                           |
+| TF-3:8.1  | Integration | Kontrollerar att kunduppgifterna finns kvar efter omstart av servern.                                                   |
+| TF-3:9.1  | Integration | Kontrollerar att API:et nekar obehörig åtkomst till kunduppgifter.                                                      |
+| TF-3:9.2  | Integration | Kontrollerar att en inloggad kund inte kan hämta en annan kunds uppgifter.                                              |
+| TF-3:9.3  | Integration | Kontrollerar att registrering av kunduppgifter inte leder till att känsliga allergiuppgifter hamnar i systemets loggar. |
+| TF-3:10.1 | Integration | Kontrollerar om API:ets svar avslöjar vilka e-postadresser som finns i kundregistret.                                   |
+
+### US-4 – Avbokning
+
+| Testfall | Nivå        | Skäl                                                                                                                   |
+| -------- | ----------- | ---------------------------------------------------------------------------------------------------------------------- |
+| TF-4:1.1 | Integration | Kontrollerar att avbokning, statusändring och återbetalning samverkar korrekt.                                         |
+| TF-4:1.2 | Integration | Kontrollerar att avbokning efter bryttiden avvisas utan statusändring, återbetalning eller avisering.                  |
+| TF-4:1.3 | Integration | Kontrollerar att avbokning efter bryttiden vid svensk vintertid avvisas utan statusändring eller återbetalning.        |
+| TF-4:3.1 | Integration | Kontrollerar att avbokning och återbetalning fungerar trots fel i aviseringstjänsten och att servern fortsätter svara. |
+| TF-4:5.1 | Integration | Kontrollerar att bryttiden vid svensk sommartid får rätt konsekvenser för avbokning och återbetalning.                 |
+| TF-4:5.2 | Integration | Kontrollerar att avbokning och återbetalning hanteras korrekt vid vecka 53 och årsskifte.                              |
+| TF-4:7.1 | Integration | Kontrollerar att avbokningen påverkar plocklistans innehåll korrekt.                                                   |
+
+### Sammanställning av valda testnivåer
+
+| User story | Enhet | Integration | E2e | Totalt |
+| ---------- | ----: | ----------: | --: | -----: |
+| US-1       |     0 |          12 |   0 |     12 |
+| US-2       |     5 |           2 |   0 |      7 |
+| US-3       |     0 |           7 |   0 |      7 |
+| US-4       |     0 |           7 |   0 |      7 |
+| Totalt     |     5 |          28 |   0 |     33 |
+
+### Reflektion över nivåfördelningen
+
+Inget av de befintliga testfallen har bedömts kräva e2e-nivå, eftersom de förväntade resultaten kan kontrolleras utan att använda webbläsaren.
+
+Flera testfall innehåller verksamhetsregler som i sig skulle kunna testas på enhetsnivå, exempelvis bryttidsberäkning, veckovalidering och postnummervalidering. Eftersom de befintliga testfallen även kontrollerar API-svar eller konsekvenser i andra delar av systemet har integration valts för dessa.
+
+Vid implementeringen kan själva verksamhetsreglerna brytas ut och testas separat på enhetsnivå. Integrationstesterna kan då fokusera på samverkan mellan systemets delar och API-kontraktet.
+
+Fördelningen ovan avser de framtagna testfallen, inte den slutliga implementerade testsviten. E2e-flöden väljs separat i ett senare moment av arbete 2.
+
+Tidigare identifierade oklarheter i verksamhetskraven kvarstår även efter nivåbedömningen.
 
 ### Det vi inte testar, och varför
 
