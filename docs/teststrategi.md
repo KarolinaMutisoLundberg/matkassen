@@ -1,5 +1,43 @@
 # Teststrategi för Matkassen
 
+## Verksamhetens information
+
+Följande information kommer från verksamhetens
+åtta punkter i föreläsning D3-F1.
+
+V:n i riskmatrisen hänvisar till respektive punkt
+nedan. V:? innebär att information från
+verksamheten saknas eller behöver förtydligas.
+
+1. Bryttiden gäller svensk tid, både sommar- och
+   vintertid. Plocklistan skapas måndag kl. 00.00.
+   Beställningar som inte finns på listan packas inte.
+
+2. Postnummer med mellanslag ska godtas och sparas
+   utan mellanslag, exempelvis 114 55 som 11455.
+
+3. Det finns kunder med ett enda namn, dubbelnamn
+   och efternamn i flera delar.
+
+4. Priserna inkluderar moms. Momsen beräknas som
+   beloppet multiplicerat med 12/112.
+
+5. Den vanligaste beställningen är två Snabbkassar.
+   Den kostar exakt 800 kr och ska ha fri frakt.
+
+6. Allergiuppgifter är känsliga hälsouppgifter.
+   De får inte förekomma i loggar, testdata eller
+   meddelanden till fel person.
+
+7. Betaltjänsten tillhandahålls av en extern
+   leverantör och kan svara långsamt eller inte alls.
+   Kunden får aldrig debiteras två gånger för
+   samma beställning.
+
+8. Söndag kväll är veckans belastningstopp.
+   Ungefär en tredjedel av veckans beställningar
+   kommer under de sista två timmarna före bryttiden.
+
 ### Valda risker för testdesign
 
 Efter genomförd riskanalys och prioritering har 17 risker
@@ -129,19 +167,13 @@ Testfalls-ID anges enligt formatet TF-[US]:[risknummer].[testfallsnummer].
 | Id  | Risk | Nivå | Indata | Förväntat resultat |
 | --- | ---- | ---- | ------ | ------------------ |
 
-| TF-1:1.1 | R1:1 | | Beställ en kasse söndag 2026-11-29 kl. 23.58 svensk tid till vecka 49. | 201. Beställningen skapas med status BETALD. |
-
 | TF-1:1.2 | R1:1 | | Beställ en kasse söndag 2026-11-29 kl. 23.59.30 svensk tid till vecka 49. | 201. Beställningen skapas med status BETALD. |
 
 | TF-1:1.3 | R1:1 | | Beställ en kasse måndag 2026-11-30 kl. 00.00 svensk tid till vecka 49. | 409 BRYTTID_PASSERAD. Ingen beställning skapas och ingen debitering sker. |
 
-| TF-1:1.4 | R1:1 | | Beställ en kasse måndag 2026-11-30 kl. 00.30 svensk vintertid till vecka 49. | 409 BRYTTID_PASSERAD. Ingen beställning skapas och ingen debitering sker. |
-
 | TF-1:1.5 | R1:1 | | Beställ en kasse måndag 2026-06-29 kl. 01.30 svensk sommartid till vecka 27. | 409 BRYTTID_PASSERAD. Ingen beställning skapas och ingen debitering sker. |
 
 | TF-1:2.1 | R1:2 | | Beställ till vecka 2026-W53 söndag 2026-12-27 kl. 23.00 svensk tid. | 201. Leveransdagen är tisdag 29 december 2026. |
-
-| TF-1:2.2 | R1:2 | | Beställ till vecka 2027-W01 söndag 2027-01-03 kl. 23.58 svensk tid. | 201. Leveransdagen är tisdag 5 januari 2027. |
 
 | TF-1:2.3 | R1:2 | | Beställ till vecka 2027-W53. | 400 OGILTIG_VECKA. |
 
@@ -149,9 +181,73 @@ Testfalls-ID anges enligt formatet TF-[US]:[risknummer].[testfallsnummer].
 
 | TF-1:2.5 | R1:2 | | Beställ till vecka 2026-W54. | 400 OGILTIG_VECKA. |
 
+| TF-1:3.1 | R1:3 | | Betaltjänsten svarar med fel. | 502 BETALTJANST_SVARAR_INTE. Ingen beställning skapas, plocklistan är oförändrad och inget meddelande skickas. |
+
+| TF-1:3.2 | R1:3 | | Betaltjänsten svarar aldrig. | 502 BETALTJANST_SVARAR_INTE. Ingen beställning skapas. OSÄKER: efter hur lång väntetid ska felet returneras? |
+
+| TF-1:9.1 | R1:9 | | Beställ med en annan kunds kundnummer utan inloggning. | Beställningen avvisas. Ingen beställning skapas och ingen debitering sker. OSÄKER: vilken felkod ska returneras? |
+
+| TF-1:9.2 | R1:9 | | Inloggad kund beställer med en annan kunds kundnummer. | Beställningen avvisas. Ingen beställning skapas och ingen debitering sker. OSÄKER: vilken felkod ska returneras? |
+
+| TF-1:14.1 | R1:14 | | Registrerad kund beställer en Vegokasse till en giltig leveransvecka före bryttiden. Den riktiga beställningslogiken körs. | 201. Beställningen skapas med status BETALD, betaltjänsten anropas en gång och kunden får ett meddelande om leveransdagen. |
+
+| TF-2:1.1 | R2:1 | | Beställ två Snabbkassar utan rabattkod. | Delsumma 800 kr, frakt 0 kr, att betala 800 kr. |
+
+| TF-2:1.2 | R2:1 | | Summa efter rabatt: 799,99 kr, 800 kr respektive 800,01 kr. | Frakt: 59 kr, 0 kr respektive 0 kr. |
+
+| TF-2:2.1 | R2:2 | | Beställ en Snabbkasse utan rabattkod. Totalt inklusive frakt 459 kr. | Moms 49,18 kr. |
+
+| TF-2:2.2 | R2:2 | | Beställ två Snabbkassar utan rabattkod. Totalt 800 kr, fri frakt. | Moms 85,71 kr. |
+
+| TF-2:2.3 | R2:2 | | Beställ två Snabbkassar med 10 % rabatt. Totalt efter rabatt och inklusive frakt 779 kr. | Moms 83,46 kr. |
+
+| TF-2:9.1 | R2:9 | | Beställ en Snabbkasse utan rabattkod och skicka med de extra fälten attBetalaOre: 1, rabattOre: 40000 och rabattProcent: 100. | De manipulerade fälten ignoreras. Delsumma 400 kr, rabatt 0 kr, frakt 59 kr. Kunden debiteras 459 kr. |
+
+| TF-2:13.1 | R2:13 | | Beställ två Snabbkassar utan rabatt respektive två Vegokassar med 20 % rabatt. Betaltjänsten registrerar anropen. | Debiterat belopp är 800 kr respektive 878,40 kr och överensstämmer med beloppet att betala på respektive kvitto. |
+
+| TF-3:6.1 | R3:6 | | Registrera en kund med giltigt namn och e-postadress samt postnummer 10000 respektive 19999. | 201. Kunden skapas och får ett kundnummer i båda fallen. |
+
+| TF-3:6.2 | R3:6 | | Registrera en kund med giltigt namn och e-postadress samt postnummer 09999 respektive 20000. | 400 UTANFOR_LEVERANSOMRADE. Ingen kund skapas i något av fallen. |
+
+| TF-3:8.1 | R3:8 | | Registrera en kund med namn, e-postadress, postnummer och allergiuppgifter. Spara kundnumret, starta om servern och hämta kunden med samma kundnummer. | 200. Kunden finns kvar med samma kundnummer och oförändrade registrerade uppgifter. OSÄKER: ska kundregistret bevaras vid omstart? |
+
+| TF-3:9.1 | R3:9 | | Registrera en kund med allergiuppgifter. Anropa GET /kunder/{id} utan inloggning. | Inga kunduppgifter lämnas ut. OSÄKER: vilken felkod ska returneras? |
+
+| TF-3:9.2 | R3:9 | | Inloggad kund försöker hämta en annan kunds uppgifter via GET /kunder/{id}. | Åtkomst nekas och inga kunduppgifter lämnas ut. OSÄKER: vilken felkod ska returneras? |
+
+| TF-3:9.3 | R3:9 | | Registrera en kund med syntetiska allergiuppgifter och kontrollera systemets loggar. | Inga allergiuppgifter förekommer i loggarna. |
+
+| TF-3:10.1 | R3:10 | | Försök utan inloggning registrera en redan registrerad respektive en oregistrerad e-postadress med i övrigt giltiga uppgifter. Jämför svaren. | OSÄKER: enligt säkerhetsbehovet ska svaren inte avslöja om e-postadressen redan finns i kundregistret. Detta står i konflikt med US-3:4, som kräver EPOST_FINNS. |
+
+| TF-4:1.1 | R4:1 | | Avboka en betald beställning till vecka 49 söndag 2026-11-29 kl. 23.59.30 svensk tid. | Avbokningen godtas. Status AVBOKAD. En återbetalning genomförs. |
+
+| TF-4:1.2 | R4:1 | | Avboka en betald beställning till vecka 49 måndag 2026-11-30 kl. 00.00 svensk tid. | 409 BRYTTID_PASSERAD. Status förblir BETALD. Ingen återbetalning och inget avbokningsmeddelande. |
+
+| TF-4:1.3 | R4:1 | | Avboka en betald beställning till vecka 49 måndag 2026-11-30 kl. 00.59.59 svensk vintertid. | 409 BRYTTID_PASSERAD. Status förblir BETALD. Ingen återbetalning och inget avbokningsmeddelande. |
+
+| TF-4:3.1 | R4:3 | | Avboka en betald beställning före bryttiden. Simulera att aviseringstjänsten kastar ett fel. Gör därefter ett nytt giltigt anrop till servern. | Status AVBOKAD. Återbetalningen genomförs exakt en gång. Servern svarar på efterföljande anrop. |
+
+| TF-4:5.1 | R4:5 | | Avboka en betald beställning till 2027-W13 söndag 2027-03-28 kl. 23.58 respektive måndag 2027-03-29 kl. 00.30 svensk sommartid. | Före bryttiden: status AVBOKAD och återbetalning genomförs. Efter bryttiden: 409 BRYTTID_PASSERAD, status BETALD och ingen återbetalning. |
+
+| TF-4:5.2 | R4:5 | | Avboka en betald beställning till 2026-W53 söndag 2026-12-27 kl. 23.58 respektive måndag 2026-12-28 kl. 00.00 svensk vintertid. | Före bryttiden: status AVBOKAD och återbetalning genomförs. Efter bryttiden: 409 BRYTTID_PASSERAD, status BETALD och ingen återbetalning. |
+
+| TF-4:7.1 | R4:7 | | Skapa två betalda beställningar till 2026-W49. Avboka den ena före bryttiden och hämta plocklistan för leveransveckan. | Plocklistan innehåller endast den beställning som fortfarande har status BETALD. Den avbokade beställningen finns inte med. |
+
 ### Det vi inte testar, och varför
 
 <!-- Ange risk-ID, riskvärde och varför du väljer bort testet. -->
+
+### Avgränsning av testdesignen
+
+Utöver de individuellt motiverade bortvalen nedan
+har testdesignen avgränsats till 17 risker för att
+hålla arbetets omfattning hanterbar inom ramen
+för kursuppgiften.
+
+Övriga risker finns kvar i riskmatrisen med sina
+riskvärden och källreferenser. De är fortfarande
+relevanta för verksamheten och kan ligga till
+grund för fortsatt testdesign.
 
 ### US-1 - Lägga en beställning
 
@@ -214,10 +310,161 @@ Testfalls-ID anges enligt formatet TF-[US]:[risknummer].[testfallsnummer].
 
 <!-- Skriv frågan och svaret. Om du väntar på svar, skriv det. -->
 
-Hur många veckor framåt får kunden beställa? Svar saknas. (US-1 Risk 8 )
+### US-1 – Lägga en beställning
 
-Ska kunden vara inloggad och endast kunna lägga beställningar för sitt eget kundnummer samt läsa sina egna betällnignar? Svar saknas. (US-1 Risk 9, US-1 Risk 11)
+- Gäller bryttiden svensk tid även under sommartid?
+  Risk: R1:1.
+  Svar: Ja. Plocklistan skapas måndag kl. 00.00
+  svensk tid. (V:1)
 
-Ska leveransmeddelandet innehålla ett exakt datum? (US-1 Risk 12)
+- Hur många veckor framåt får kunden beställa?
+  Risk: R1:8.
+  Svar saknas.
 
-Ska kunden få information om samtliga fel samtidigt, eller ska felen visas i en bestämd prioritetsordning? Svar saknas. (US-1 Risk 13)
+- Hur länge ska systemet vänta på svar från
+  betaltjänsten innan ett fel returneras?
+  Risk: R1:3.
+  Svar saknas.
+
+- Får kunden debiteras två gånger för samma
+  beställning?
+  Risk: R1:3, R1:4, R1:6.
+  Svar: Nej. (V:7)
+
+- Ska kunden vara inloggad och endast kunna
+  beställa för sitt eget kundnummer och läsa
+  sina egna beställningar?
+  Risk: R1:9, R1:11.
+  Svar saknas.
+
+- Ska leveransmeddelandet innehålla ett exakt datum?
+  Risk: R1:12.
+  Svar saknas.
+
+- Ska kunden få information om samtliga fel
+  samtidigt eller i en bestämd prioritetsordning?
+  Risk: R1:13, R3:13.
+  Svar saknas.
+
+### US-2 – Pris, rabatt och frakt
+
+- Hur ska momsen beräknas?
+  Risk: R2:2.
+  Svar: Priserna inkluderar moms. Momsen beräknas
+  genom att multiplicera beloppet med 12/112. (V:4)
+
+- Ska två Snabbkassar för exakt 800 kr ha fri frakt?
+  Risk: R2:1.
+  Svar: Ja. Det är dessutom den vanligaste
+  beställningen. (V:5)
+
+- Vilka rabattprocentsatser gäller för rabattkoderna?
+  Risk: R2:6.
+  Svar saknas.
+
+- Får kunden använda förstarabatten igen efter
+  att den första beställningen avbokats?
+  Risk: R2:7, R4:8.
+  Svar saknas.
+
+- Ska kunden kunna se det totala priset innan
+  betalningen genomförs?
+  Risk: R2:12.
+  Svar saknas.
+
+### US-3 – Registrera kund
+
+- Ska postnummer med mellanslag godtas?
+  Risk: R3:5.
+  Svar: Ja. Exempelvis ska 114 55 godtas och
+  sparas som 11455. (V:2)
+
+- Måste kunden ha både förnamn och efternamn?
+  Risk: R3:1, R3:2.
+  Svar: Verksamheten uppger att det finns kunder
+  med ett enda namn, dubbelnamn och efternamn
+  i flera delar. (V:3)
+
+- Hur ska etiketten formateras för dessa namn?
+  Risk: R3:1, R3:2.
+  Svar saknas.
+
+- Vilka regler gäller för giltiga e-postadresser?
+  Risk: R3:7.
+  Svar saknas.
+
+- Ska e-postadresser med versaler eller mellanslag
+  behandlas som samma adress vid dubblettkontroll?
+  Risk: R3:4.
+  Svar saknas.
+
+- Ska kunduppgifter och kundnummer bevaras
+  när servern startas om?
+  Risk: R3:8.
+  Svar saknas.
+
+- Vem får läsa kunduppgifter och vilka krav
+  gäller för inloggning och behörighet?
+  Risk: R3:9.
+  Svar saknas.
+
+- Får allergiuppgifter förekomma i loggar,
+  testdata eller meddelanden till fel person?
+  Risk: R3:9.
+  Svar: Nej. Allergiuppgifter är känsliga
+  hälsouppgifter. (V:6)
+
+- Ska felkoden EPOST_FINNS behållas trots att
+  den avslöjar vilka e-postadresser som redan
+  finns i kundregistret?
+  Risk: R3:10.
+  Svar saknas. Säkerhetsbehovet står i konflikt
+  med acceptanskriterium US-3:4.
+
+### US-4 – Avboka en beställning
+
+- Gäller bryttiden till och med kl. 23.59.59?
+  Risk: R4:1, R1:1.
+  Tolkning: Ja, eftersom plocklistan skapas
+  måndag kl. 00.00 svensk tid. (V:1)
+  Tolkningen behöver bekräftas.
+
+- Vilket svar ska kunden få vid upprepad
+  avbokning, före respektive efter bryttiden?
+  Risk: R4:12.
+  Svar saknas.
+
+- Vad ska hända om betaltjänsten inte svarar
+  vid återbetalningen? Hur förhindras dubbel
+  återbetalning och vilken felkod ska returneras?
+  Risk: R4:2, R4:4.
+  Svar saknas.
+
+- Vem får avboka en beställning och hur ska
+  behörigheten kontrolleras?
+  Risk: R4:6.
+  Svar saknas.
+
+- Ska avbokningen gälla även om aviseringen
+  misslyckas?
+  Risk: R4:3.
+  Svar saknas.
+
+- Ska systemet försöka skicka meddelandet igen
+  om aviseringen misslyckas?
+  Risk: R4:3, R4:11.
+  Svar saknas.
+
+- Ska meddelandet innehålla det återbetalda beloppet?
+  Risk: R4:11.
+  Svar saknas.
+
+- Ska hela beloppet inklusive frakt återbetalas?
+  Ska det gå att avboka delar av beställningen?
+  Risk: R4:9.
+  Svar saknas.
+
+- Ska tidpunkten för avbokning och återbetalning
+  sparas och visas?
+  Risk: R4:10.
+  Svar saknas.
