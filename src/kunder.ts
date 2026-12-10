@@ -31,7 +31,9 @@ export class Kundregister {
   registrera(ny: NyKund): Kund {
     const namn = (ny.namn ?? '').trim();
     const epost = (ny.epost ?? '').trim().toLowerCase();
-    const postnummer = ny.postnummer ?? '';
+    // V2: Postnummer med mellanslag ska godtas och sparas utan mellanslag.
+    // Felet upptäcktes i det datadrivna testet med syntetiska kunder.
+    const postnummer = (ny.postnummer ?? '').replaceAll(' ', '');
 
     if (namn === '') throw new Fel('NAMN_SAKNAS', 400);
     if (!EPOSTFORMAT.test(epost)) throw new Fel('OGILTIG_EPOST', 400);

@@ -470,6 +470,11 @@ grund för fortsatt testdesign.
   Risk: R3:1, R3:2.
   Svar saknas.
 
+Mitt antagande: Om kunden har ett enda namn
+skrivs hela namnet med stora bokstäver.
+Om efternamnet består av flera delar ska
+samtliga delar visas med stora bokstäver.
+
 - Vilka regler gäller för giltiga e-postadresser?
   Risk: R3:7.
   Svar saknas.
@@ -549,3 +554,26 @@ grund för fortsatt testdesign.
   sparas och visas?
   Risk: R4:10.
   Svar saknas.
+
+## Fel upptäckta med syntetisk testdata
+
+### US-3 – Postnummer med mellanslag
+
+- Risk: R3:5.
+- Seed: 42.
+- Rad i testdatan: 12.
+- Indata: 183 12.
+- Faktiskt resultat: OGILTIGT_POSTNUMMER.
+- Krav som bryts: US-3:1 och V:2.
+- Orsak: Postnumret valideras innan mellanslagen
+  tas bort i src/kunder.ts.
+- Rättning: Postnumret normaliseras med
+  replaceAll(' ', '') före valideringen.
+
+- Verifiering: Efter rättningen passerar samtliga
+  tre testfall med postnummer med mellanslag
+  (rad 12, 120 och 228).
+  Testresultat: 323 godkända och 3 misslyckade
+  av totalt 326 tester.
+  De återstående felen gäller kunder med ett
+  enda namn.
