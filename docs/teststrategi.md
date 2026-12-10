@@ -474,6 +474,9 @@ Mitt antagande: Om kunden har ett enda namn
 skrivs hela namnet med stora bokstäver.
 Om efternamnet består av flera delar ska
 samtliga delar visas med stora bokstäver.
+Antagandet för ett enda namn genomfördes i
+`src/kunder.ts` efter att den syntetiska testdatan
+visat att etikettfunktionen annars kraschade.
 
 - Vilka regler gäller för giltiga e-postadresser?
   Risk: R3:7.
@@ -577,3 +580,36 @@ samtliga delar visas med stora bokstäver.
   av totalt 326 tester.
   De återstående felen gäller kunder med ett
   enda namn.
+
+### US-3 – Etikett för kund med ett enda namn
+
+- Risk: R3:1.
+- Seed: 42.
+- Rader i testdatan: 24, 132 och 240.
+- Indata: kunder med ett enda namn.
+- Faktiskt resultat: `etikett()` kraschade när den
+  försökte göra `toUpperCase()` på ett efternamn
+  som inte fanns.
+- Kravläge: US-3:6 beskriver bara formatet för en
+  kund med för- och efternamn. Verksamhetsinformationen
+  V:3 säger att kunder med ett enda namn förekommer.
+- Beslut: Det dokumenterade antagandet används:
+  hela namnet skrivs med stora bokstäver, exempelvis
+  `GUN, 19499`.
+- Rättning: `etikett()` hanterar en tom lista av
+  efternamnsdelar innan den vanliga etiketten byggs.
+
+## Mutationstest – överlevande mutant
+
+Mutationstestet av `src/pris.ts` gav 79,69 procent före de nya testerna och 98,44 procent efteråt. Av 64 mutanter dödades 63.
+
+Följande mutant lämnades överlevande:
+
+```diff
+- if (procent < 0 || procent > 100) {
++ if (procent < 0 || procent >= 100) {
+```
+
+Mutanten ändrar om exakt 100 procent rabatt godtas eller avvisas. Kraven anger inte om 100 procent rabatt ska vara tillåtet, och de dokumenterade rabattkoderna ger endast 10, 15 eller 20 procent. Testet som krävde att 100 procent skulle godtas togs därför bort, eftersom det låste produktionskodens nuvarande beteende utan stöd i ett beslutat krav.
+
+Efter rättningen av etikettfunktionen kunde mutationstestet köras med projektets ordinarie konfiguration. Slutresultatet bekräftades till 98,44 procent: 63 dödade mutanter, en överlevande mutant och inga mutanter utan täckning. Rapporten finns i `reports/mutation/mutation.html`.
