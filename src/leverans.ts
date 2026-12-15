@@ -37,7 +37,33 @@ export function isoVecka(datum: Date): string {
  * Efter bryttiden skapas plocklistan och köket börjar packa.
  */
 export function bryttid(vecka: string): Date {
-  return mandagIVecka(vecka);
+  // Bryttiden gäller svensk tid: måndag 00:00 i Stockholm, samma tidpunkt som
+  // plocklistan skapas. Det är 23:00 UTC på söndagen vintertid och 22:00 UTC sommartid.
+  const midnattUtc = mandagIVecka(vecka);
+  const forsok = new Date(midnattUtc.getTime() - forskjutningMs(midnattUtc));
+  return new Date(midnattUtc.getTime() - forskjutningMs(forsok));
+}
+
+export const TIDSZON = 'Europe/Stockholm';
+
+const svenskKlocka = new Intl.DateTimeFormat('en-US', {
+  timeZone: TIDSZON,
+  hourCycle: 'h23',
+  year: 'numeric',
+  month: 'numeric',
+  day: 'numeric',
+  hour: 'numeric',
+  minute: 'numeric',
+  second: 'numeric',
+});
+
+/** Hur långt svensk tid ligger före UTC vid en viss tidpunkt, i millisekunder. */
+function forskjutningMs(tidpunkt: Date): number {
+  const del = Object.fromEntries(
+    svenskKlocka.formatToParts(tidpunkt).map((p) => [p.type, Number(p.value)]),
+  );
+  const somUtc = Date.UTC(del.year, del.month - 1, del.day, del.hour, del.minute, del.second);
+  return somUtc - Math.floor(tidpunkt.getTime() / 1000) * 1000;
 }
 
 export function arForeBryttid(nu: Date, vecka: string): boolean {

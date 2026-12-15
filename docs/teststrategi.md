@@ -96,6 +96,72 @@ konsekvenser och påverkan på kunden.
 
 | R14 | Fel i beställningsflödet riskerar att inte upptäckas eftersom enhetstestet endast testar sin egen mock och inte produktionskoden.| 3 | 2 | 6 | US-1 |
 
+#### Uppföljning av R1 efter incidenten 2026-11-09
+
+Riskbedömningen i tabellen ovan (S 3, K 3, värde 9) är den
+ursprungliga bedömningen, gjord före incidenten och rättningen.
+Den står kvar oförändrad. Hela utredningen finns i
+`docs/incident.md`.
+
+**Status:** Risken har realiserats. Felet är återskapat, rättat
+och verifierat i utvecklingsmiljön, och regressionstester har
+lagts till.
+
+**Så realiserades risken.** Natten till måndag 9 november 2026
+skapades plocklistan för vecka 46 kl. 00.00 svensk tid, men
+ordertjänsten räknade bryttiden som måndag 00.00 UTC, alltså 01.00
+svensk tid. Under timmen däremellan godkändes, betalades och
+bekräftades sju beställningar som inte kom med på plocklistan:
+13 matkassar för totalt 7 916 kr. Det är just den följd som R1
+beskriver. Incidenten bekräftar att den identifierade risken var relevant och att den beskrivna konsekvensen kunde uppstå.
+
+**Varför testerna inte fångade felet.** Testfallen TF-1:1.2,
+TF-1:1.3 och TF-1:1.5 var designade men inte automatiserade. Det
+enda befintliga testet av bryttiden (`tests/enhet/leverans.test.ts`)
+prövade fredagen före och onsdagen i leveransveckan, långt från
+gränsen. Därför kunde ett fel på en timme inte upptäckas.
+
+**Återskapande.** Testet `tests/integration/bryttid-incident.test.ts`
+spelar upp kunden k-2764:s beställning (`req-f83605`) med en
+injicerad klocka satt till `2026-11-08T23:11:09Z`, alltså 00.11.09
+svensk tid. Före rättningen var båda testfallen röda. Beställningen
+godkändes med 201 i stället för 409, och vecka 46 erbjöds
+fortfarande som valbar leveransvecka.
+
+**Rättning.** `bryttid()` i `src/leverans.ts` räknar nu måndag
+00.00 i tidszonen `Europe/Stockholm`, med hänsyn till sommar- och
+vintertid. Bryttiden blir då söndag 23.00 UTC vintertid och
+söndag 22.00 UTC sommartid. Beställning, avbokning och listan över
+valbara leveransveckor använder samma funktion.
+
+**Regressionstester som nu täcker risken:**
+
+| Testfil                                      | Nivå        | Kontrollerar                                                                                   | Motsvarar                                 |
+| -------------------------------------------- | ----------- | ---------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| `tests/integration/bryttid-incident.test.ts` | integration | Beställning kl. 00.11 svensk tid avvisas med 409 `BRYTTID_PASSERAD` och ingen debitering sker. | TF-1:1.3 (annan tidpunkt efter bryttiden) |
+| `tests/integration/bryttid-incident.test.ts` | integration | Vecka 46 erbjuds inte längre kl. 00.11 svensk tid.                                             | Nytt, ej i testfallstabellen              |
+| `tests/enhet/bryttid-tidszon.test.ts`        | enhet       | Bryttiden för vecka 46 är `2026-11-08T23:00:00Z` (vintertid).                                  | TF-1:1.3 på enhetsnivå                    |
+| `tests/enhet/bryttid-tidszon.test.ts`        | enhet       | Bryttiden för vecka 26 är `2026-06-21T22:00:00Z` (sommartid).                                  | TF-1:1.5 på enhetsnivå                    |
+| `tests/enhet/bryttid-tidszon.test.ts`        | enhet       | Beställning går igenom söndag 23.59.59 men inte måndag 00.00.00 svensk tid.                    | TF-1:1.2 och TF-1:1.3 på enhetsnivå       |
+
+Efter rättningen var resultatet: incidenttesterna 2 av 2 gröna,
+enhets- och integrationstester 392 av 392 gröna, e2e-tester 3 av 3
+gröna, och typecheck och lint utan fel.
+
+**Kvar att göra för R1:**
+
+- Integrationstesterna TF-1:1.2, TF-1:1.3 och TF-1:1.5 med exakt
+  de tidpunkter som testfallstabellen anger är fortfarande inte
+  automatiserade.
+- Verksamheten behöver bekräfta hur "söndag kl. 23.59" ska tolkas.
+  Rättningen godtar beställningar till och med 23.59.59 svensk tid,
+  med midnatt som exklusiv gräns.
+- Det är inte utrett om version 2.14.1 ändrade plocklistejobbets
+  schema och därmed utlöste felet.
+- Ordertjänsten och plocklistejobbet bör utgå från samma bryttid.
+  Det kan inte kontrolleras i det här repot, eftersom
+  plocklistejobbets schemaläggning inte finns här.
+
 ### US-2 - Pris, rabatt och frakt
 
 | Id  | Risk |   S |   K | Värde | Källa |
